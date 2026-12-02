@@ -755,20 +755,24 @@ pre, code {
 /* ==========================================================================
    MOBILE 70% DEFAULT ZOOM ACROSS ALL TOOLS, PAGES & BLOG ARTICLES
    ========================================================================== */
-@media (max-width: 768px), (hover: none) and (pointer: coarse) and (max-width: 932px) {
+@media (max-width: 900px), (hover: none) and (pointer: coarse) and (max-width: 1024px) {
   html:not(.tc-export-clone) {
-    zoom: 0.7 !important;
-    -webkit-text-size-adjust: 100%;
-    width: auto !important;
-    max-width: none !important;
+    zoom: 1 !important;
+    -webkit-text-size-adjust: 100% !important;
+    text-size-adjust: 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
     overflow-x: clip !important;
   }
 
-  body,
-  body.classic-mode-active {
-    zoom: 1 !important;
-    width: 100% !important;
-    max-width: 100% !important;
+  body:not(.is-exporting-schedule),
+  body.classic-mode-active:not(.is-exporting-schedule) {
+    zoom: 0.7 !important;
+    -webkit-text-size-adjust: 100% !important;
+    text-size-adjust: 100% !important;
+    width: auto !important;
+    max-width: none !important;
+    min-height: 142.857dvh !important;
     overflow-x: clip !important;
   }
 
@@ -786,6 +790,7 @@ pre, code {
     padding: 0 16px;
   }
 
+  .modal-backdrop,
   #classicEventModal.modal-backdrop,
   #eventModal.modal-backdrop {
     width: 100% !important;

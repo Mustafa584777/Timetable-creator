@@ -217,6 +217,7 @@ async function startServer() {
     const prodFile = path.join(process.cwd(), "dist", filename);
     const pubFile = path.join(process.cwd(), "public", filename);
     const file = process.env.NODE_ENV === "production" && fs.existsSync(prodFile) ? prodFile : pubFile;
+    res.setHeader("Cache-Control", "no-cache, must-revalidate");
     if (filename.endsWith(".html")) {
       res.type("text/html; charset=utf-8");
     } else if (filename.endsWith(".css")) {
