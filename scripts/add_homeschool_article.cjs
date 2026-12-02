@@ -285,7 +285,7 @@ const mainContent = `
               <p class="text-[#3c3d4e] dark:text-[#c7c5df] leading-relaxed">I teach one child while the other works quietly at their table. This saves me 2–3 hours every week.</p>
 
               <h3 class="text-xl font-semibold text-[#1d1e2c] dark:text-[#f5f4fc]">Combining Content Subjects (History &amp; Science) While Splitting Skill Subjects (Math &amp; Reading)</h3>
-              <p class="text-[#3c3d4e] dark:text-[#c7c5df] leading-relaxed">I combine History + Science into one 45-minute session and split Math + Reading into two shorter sessions. This keeps things flowing without rushing.</p>
+              <p class="text-[#3c3d4e] dark:text-[#c7c5df] leading-relaxed">I combine History + Science into one 45-minute session and split Math + Reading into two shorter sessions. This keeps things flowing without rushing — an approach that mirrors our <a href="/blog/primary-school-daily-class-timetable-template-for-teachers/" class="text-[#0f7676] dark:text-[#4fd1d1] font-semibold underline decoration-[#18A8A8]/50 hover:decoration-[#18A8A8]">primary school daily class timetable template for teachers</a>.</p>
 
               <h3 class="text-xl font-semibold text-[#1d1e2c] dark:text-[#f5f4fc]">Managing Toddlers and Babies During Older Siblings&rsquo; Core Lessons</h3>
               <p class="text-[#3c3d4e] dark:text-[#c7c5df] leading-relaxed">I keep a basket of quiet toys, books, and puzzles for toddlers. Older siblings help supervise while I teach the next lesson.</p>

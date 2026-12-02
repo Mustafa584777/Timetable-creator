@@ -232,6 +232,12 @@ const PAGE_META = {
     description: 'Free printable and editable weekly homeschool schedule templates for kindergarten, elementary, middle, and high school, plus multi-age rotation and 4-day rhythm systems.',
     activePage: '',
     isNoindex: false
+  },
+  'public/blog/primary-school-daily-class-timetable-template-for-teachers/index.html': {
+    title: 'Primary School Daily Class Timetable Template for Teachers',
+    description: 'Free printable and editable primary school daily class timetable templates for teachers, including lower and upper primary schedules, 15-35 min blocks, brain breaks, and sub-ready grids.',
+    activePage: '',
+    isNoindex: false
   }
 };
 
@@ -518,6 +524,13 @@ const ARTICLE_INFO = {
     readTime: '11 Min Read',
     updatedDate: 'December 2, 2026',
     isoDate: '2026-12-02T08:00:00+00:00'
+  },
+  'primary-school-daily-class-timetable-template-for-teachers': {
+    title: 'Primary School Daily Class Timetable Template for Teachers',
+    category: 'Teacher & School Guide',
+    readTime: '11 Min Read',
+    updatedDate: 'December 2, 2026',
+    isoDate: '2026-12-02T10:00:00+00:00'
   }
 };
 
