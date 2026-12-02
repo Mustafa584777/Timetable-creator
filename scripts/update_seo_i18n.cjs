@@ -226,6 +226,12 @@ const PAGE_META = {
     description: 'Build muscle and strength with a 6-day Push Pull Legs (PPL) workout timetable, fixed and rolling schedules, 48-72h recovery science, deloads, and rest day rules.',
     activePage: '',
     isNoindex: false
+  },
+  'public/blog/weekly-homeschool-schedule-template/index.html': {
+    title: 'Weekly Homeschool Schedule Template',
+    description: 'Free printable and editable weekly homeschool schedule templates for kindergarten, elementary, middle, and high school, plus multi-age rotation and 4-day rhythm systems.',
+    activePage: '',
+    isNoindex: false
   }
 };
 
@@ -505,6 +511,13 @@ const ARTICLE_INFO = {
     readTime: '10 Min Read',
     updatedDate: 'November 27, 2026',
     isoDate: '2026-11-27T20:00:00+00:00'
+  },
+  'weekly-homeschool-schedule-template': {
+    title: 'Weekly Homeschool Schedule Template',
+    category: 'Homeschool Guide',
+    readTime: '11 Min Read',
+    updatedDate: 'December 2, 2026',
+    isoDate: '2026-12-02T08:00:00+00:00'
   }
 };
 
