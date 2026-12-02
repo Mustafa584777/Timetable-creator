@@ -44,14 +44,24 @@
         </div>
       </div>
 
-      <!-- Nav links (Desktop) -->
-      <nav class="header-nav-desktop">
+      <!-- Nav links (Desktop): Homepage link + More Timetable Makers dropdown -->
+      <nav class="header-nav-desktop" aria-label="Primary navigation">
         <a href="/" class="nav-link-header" data-nav-path="/">Timetable Maker</a>
-        <a href="/timetable-generator-online-for-students/" class="nav-link-header" data-nav-path="/timetable-generator-online-for-students">Student Timetable Maker</a>
-        <a href="/study-timetable-creator/" class="nav-link-header" data-nav-path="/study-timetable-creator">Study Timetable Maker</a>
-        <a href="/workout-timetable-creator/" class="nav-link-header" data-nav-path="/workout-timetable-creator">Workout Timetable Maker</a>
-        <a href="/school-timetable-maker-for-teachers/" class="nav-link-header" data-nav-path="/school-timetable-maker-for-teachers">School Timetable Maker</a>
-        <a href="/revision-timetable-creator/" class="nav-link-header" data-nav-path="/revision-timetable-creator">Revision Timetable Maker</a>
+        <div class="tools-dropdown-container" id="moreTimetablesContainer">
+          <button type="button" class="nav-link-header nav-dropdown-trigger" id="btnMoreTimetables" aria-expanded="false" aria-haspopup="true" aria-controls="moreTimetablesMenu" onclick="toggleMoreTimetablesDropdown(event)">
+            <span>More Timetable Makers</span>
+            <svg class="nav-dropdown-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="nav-dropdown-menu" id="moreTimetablesMenu" role="menu">
+            <a href="/timetable-generator-online-for-students/" class="nav-dropdown-item" data-nav-path="/timetable-generator-online-for-students" role="menuitem">Student Timetable Maker</a>
+            <a href="/study-timetable-creator/" class="nav-dropdown-item" data-nav-path="/study-timetable-creator" role="menuitem">Study Timetable Maker</a>
+            <a href="/workout-timetable-creator/" class="nav-dropdown-item" data-nav-path="/workout-timetable-creator" role="menuitem">Workout Timetable Maker</a>
+            <a href="/school-timetable-maker-for-teachers/" class="nav-dropdown-item" data-nav-path="/school-timetable-maker-for-teachers" role="menuitem">School Timetable Maker</a>
+            <a href="/revision-timetable-creator/" class="nav-dropdown-item" data-nav-path="/revision-timetable-creator" role="menuitem">Revision Timetable Maker</a>
+          </div>
+        </div>
       </nav>
     </div>
 

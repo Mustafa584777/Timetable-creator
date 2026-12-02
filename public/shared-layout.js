@@ -70,9 +70,30 @@
 
   window.toggleLangDropdown = function () {
     loadGoogleTranslateScript();
+    var moreContainer = document.getElementById('moreTimetablesContainer');
+    var moreBtn = document.getElementById('btnMoreTimetables');
+    if (moreContainer) moreContainer.classList.remove('open');
+    if (moreBtn) moreBtn.setAttribute('aria-expanded', 'false');
+
     var menu = document.getElementById('langDropdownMenu');
     if (menu) {
       menu.classList.toggle('show');
+    }
+  };
+
+  window.toggleMoreTimetablesDropdown = function (event) {
+    if (event && typeof event.stopPropagation === 'function') {
+      event.stopPropagation();
+    }
+    var langMenu = document.getElementById('langDropdownMenu');
+    if (langMenu) langMenu.classList.remove('show');
+
+    var container = document.getElementById('moreTimetablesContainer');
+    var btn = document.getElementById('btnMoreTimetables');
+    if (!container) return;
+    var isOpen = container.classList.toggle('open');
+    if (btn) {
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     }
   };
 
@@ -121,6 +142,24 @@
     var menu = document.getElementById('langDropdownMenu');
     if (container && !container.contains(e.target) && menu) {
       menu.classList.remove('show');
+    }
+
+    var moreContainer = document.getElementById('moreTimetablesContainer');
+    var moreBtn = document.getElementById('btnMoreTimetables');
+    if (moreContainer && !moreContainer.contains(e.target)) {
+      moreContainer.classList.remove('open');
+      if (moreBtn) moreBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var menu = document.getElementById('langDropdownMenu');
+      if (menu) menu.classList.remove('show');
+      var moreContainer = document.getElementById('moreTimetablesContainer');
+      var moreBtn = document.getElementById('btnMoreTimetables');
+      if (moreContainer) moreContainer.classList.remove('open');
+      if (moreBtn) moreBtn.setAttribute('aria-expanded', 'false');
     }
   });
 
@@ -216,16 +255,28 @@
   function markActiveNavLinks(rootEl) {
     if (!rootEl) return;
     var cleanPath = getCleanBasePath().replace(/\/+$/, '') || '/';
-    var links = rootEl.querySelectorAll('.nav-link-header, .mobile-nav-link');
+    var links = rootEl.querySelectorAll('.nav-link-header[data-nav-path], .nav-dropdown-item[data-nav-path], .mobile-nav-link');
+    var hasActiveDropdownItem = false;
     links.forEach(function (link) {
       var target = link.getAttribute('data-nav-path') || link.getAttribute('href') || '';
       var cleanTarget = target.replace(/\/+$/, '') || '/';
       if (cleanPath === cleanTarget) {
         link.classList.add('active');
+        if (link.classList.contains('nav-dropdown-item')) {
+          hasActiveDropdownItem = true;
+        }
       } else {
         link.classList.remove('active');
       }
     });
+    var moreBtn = rootEl.querySelector('#btnMoreTimetables');
+    if (moreBtn) {
+      if (hasActiveDropdownItem) {
+        moreBtn.classList.add('active');
+      } else {
+        moreBtn.classList.remove('active');
+      }
+    }
   }
 
   // Start fetching header.html and footer.html immediately in parallel
