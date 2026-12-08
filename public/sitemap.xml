@@ -1,10 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://timetablecreator.online/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timetablecreator.online/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://timetablecreator.online/ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timetablecreator.online/" />
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://timetablecreator.online/ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timetablecreator.online/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://timetablecreator.online/ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timetablecreator.online/" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://timetablecreator.online/blog/</loc>
@@ -20,6 +33,18 @@
   </url>
   <url>
     <loc>https://timetablecreator.online/study-timetable-creator/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timetablecreator.online/study-timetable-creator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://timetablecreator.online/study-timetable-creator/es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timetablecreator.online/study-timetable-creator/" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://timetablecreator.online/study-timetable-creator/es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timetablecreator.online/study-timetable-creator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://timetablecreator.online/study-timetable-creator/es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timetablecreator.online/study-timetable-creator/" />
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>

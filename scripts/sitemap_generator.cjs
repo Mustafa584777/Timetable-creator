@@ -20,12 +20,50 @@ function getAllSitePages(baseDir = 'public') {
   const rootDir = process.cwd();
   const pubDir = path.isAbsolute(baseDir) ? baseDir : path.join(rootDir, baseDir);
   
-  // Tools and generators
+  // Tools, generators, and indexed language editions
   const pages = [
-    { loc: `${baseUrl}/`, priority: '1.0', changefreq: 'weekly' },
+    {
+      loc: `${baseUrl}/`,
+      priority: '1.0',
+      changefreq: 'weekly',
+      alternates: [
+        { hreflang: 'en', href: `${baseUrl}/` },
+        { hreflang: 'ja', href: `${baseUrl}/ja` },
+        { hreflang: 'x-default', href: `${baseUrl}/` }
+      ]
+    },
+    {
+      loc: `${baseUrl}/ja`,
+      priority: '0.9',
+      changefreq: 'weekly',
+      alternates: [
+        { hreflang: 'en', href: `${baseUrl}/` },
+        { hreflang: 'ja', href: `${baseUrl}/ja` },
+        { hreflang: 'x-default', href: `${baseUrl}/` }
+      ]
+    },
     { loc: `${baseUrl}/blog/`, priority: '0.8', changefreq: 'weekly' },
     { loc: `${baseUrl}/timetable-generator-online-for-students/`, priority: '0.9', changefreq: 'weekly' },
-    { loc: `${baseUrl}/study-timetable-creator/`, priority: '0.9', changefreq: 'weekly' },
+    {
+      loc: `${baseUrl}/study-timetable-creator/`,
+      priority: '0.9',
+      changefreq: 'weekly',
+      alternates: [
+        { hreflang: 'en', href: `${baseUrl}/study-timetable-creator/` },
+        { hreflang: 'es', href: `${baseUrl}/study-timetable-creator/es` },
+        { hreflang: 'x-default', href: `${baseUrl}/study-timetable-creator/` }
+      ]
+    },
+    {
+      loc: `${baseUrl}/study-timetable-creator/es`,
+      priority: '0.9',
+      changefreq: 'weekly',
+      alternates: [
+        { hreflang: 'en', href: `${baseUrl}/study-timetable-creator/` },
+        { hreflang: 'es', href: `${baseUrl}/study-timetable-creator/es` },
+        { hreflang: 'x-default', href: `${baseUrl}/study-timetable-creator/` }
+      ]
+    },
     { loc: `${baseUrl}/workout-timetable-creator/`, priority: '0.9', changefreq: 'weekly' },
     { loc: `${baseUrl}/school-timetable-maker-for-teachers/`, priority: '0.9', changefreq: 'weekly' },
     { loc: `${baseUrl}/revision-timetable-creator/`, priority: '0.9', changefreq: 'weekly' }
@@ -64,12 +102,17 @@ function generateSitemapXmlString(customPages = null) {
   const currentDate = new Date().toISOString().split('T')[0];
 
   let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
-  xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
+  xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n`;
+  xml += `        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n`;
 
   for (const page of pages) {
-    // Canonical / Main URL (Default English Version Only)
     xml += `  <url>\n`;
     xml += `    <loc>${page.loc}</loc>\n`;
+    if (Array.isArray(page.alternates)) {
+      for (const alt of page.alternates) {
+        xml += `    <xhtml:link rel="alternate" hreflang="${alt.hreflang}" href="${alt.href}" />\n`;
+      }
+    }
     xml += `    <lastmod>${currentDate}</lastmod>\n`;
     xml += `    <changefreq>${page.changefreq}</changefreq>\n`;
     xml += `    <priority>${page.priority}</priority>\n`;

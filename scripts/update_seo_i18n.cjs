@@ -15,6 +15,22 @@ const SUPPORTED_LANGS = [
 ];
 
 function generateHreflangs(baseCanonicalUrl) {
+  if (baseCanonicalUrl === 'https://timetablecreator.online/') {
+    return [
+      `    <link rel="canonical" href="${baseCanonicalUrl}" />`,
+      `    <link rel="alternate" hreflang="en" href="https://timetablecreator.online/" />`,
+      `    <link rel="alternate" hreflang="ja" href="https://timetablecreator.online/ja" />`,
+      `    <link rel="alternate" hreflang="x-default" href="https://timetablecreator.online/" />`
+    ].join('\n');
+  }
+  if (baseCanonicalUrl === 'https://timetablecreator.online/study-timetable-creator/') {
+    return [
+      `    <link rel="canonical" href="${baseCanonicalUrl}" />`,
+      `    <link rel="alternate" hreflang="en" href="https://timetablecreator.online/study-timetable-creator/" />`,
+      `    <link rel="alternate" hreflang="es" href="https://timetablecreator.online/study-timetable-creator/es" />`,
+      `    <link rel="alternate" hreflang="x-default" href="https://timetablecreator.online/study-timetable-creator/" />`
+    ].join('\n');
+  }
   return `    <link rel="canonical" href="${baseCanonicalUrl}" />`;
 }
 

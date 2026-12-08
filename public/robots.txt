@@ -303,8 +303,12 @@ Disallow: /keyboard-shortcuts/
 # 4. ALLOW ONLY ORIGINAL ENGLISH TIMETABLE TOOLS
 # ========================================================
 Allow: /
+Allow: /ja
+Allow: /ja/
 Allow: /timetable-generator-online-for-students/
 Allow: /study-timetable-creator/
+Allow: /study-timetable-creator/es
+Allow: /study-timetable-creator/es/
 Allow: /workout-timetable-creator/
 Allow: /school-timetable-maker-for-teachers/
 Allow: /revision-timetable-creator/
@@ -314,15 +318,13 @@ Allow: /sitemap.html
 # ========================================================
 # 5. DISALLOW ALL NON-DEFAULT LANGUAGE URLS ACROSS ENTIRE SITE
 # ========================================================
-# Root / Homepage Language URLs
+# Root / Homepage Language URLs (except indexed /ja)
 Disallow: /en
 Disallow: /en/
 Disallow: /en-GB
 Disallow: /en-GB/
 Disallow: /es
 Disallow: /es/
-Disallow: /ja
-Disallow: /ja/
 Disallow: /fr
 Disallow: /fr/
 Disallow: /de

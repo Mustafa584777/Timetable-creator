@@ -111,6 +111,35 @@ console.log(`\nGenerating language versions for ${pagesToVersion.length} base pa
 
 let generatedCount = 0;
 
+// Indexed multilingual page overrides (exceptions to site-wide noindex)
+const INDEXED_LANG_CONFIG = {
+  'https://timetablecreator.online/::ja': {
+    title: '無料オンライン時間割メーカー＆AIスケジュール作成ツール | Timetable Creator',
+    description: '無料のオンライン時間割メーカー・AIスケジュール作成ツールで、週間予定表や授業時間割を数秒で作成。PDF・PNG形式で無料ダウンロード可能。',
+    ogTitle: '無料オンライン時間割メーカー＆AIスケジュール作成ツール',
+    ogDescription: '無料のオンライン時間割メーカー・AIスケジュール作成ツールで、週間予定表や授業時間割を数秒で作成。PDF・PNG形式で無料ダウンロード可能。',
+    ogLocale: 'ja_JP',
+    hreflangs: [
+      { hreflang: 'en', href: 'https://timetablecreator.online/' },
+      { hreflang: 'ja', href: 'https://timetablecreator.online/ja' },
+      { hreflang: 'x-default', href: 'https://timetablecreator.online/' }
+    ]
+  },
+  'https://timetablecreator.online/study-timetable-creator/::es': {
+    title: 'Creador de Horarios de Estudio Gratis - Generador Automático de Horarios de Estudio',
+    description: 'Creador de horarios de estudio gratis y generador automático de rutinas diarias. Diseña tu horario de estudio personalizado e imprímelo en PDF o descárgalo en CSV.',
+    keywords: 'creador de horarios de estudio gratis, generador automático de horarios de estudio, creador de horarios de estudio, planificador de estudio semanal, horario de estudio diario',
+    ogTitle: 'Creador de Horarios de Estudio Gratis - Generador Automático de Horarios',
+    ogDescription: 'Genera rutinas diarias de estudio equilibradas con nuestro creador de horarios de estudio gratis y generador automático. Bloques espaciados, metas y PDF.',
+    ogLocale: 'es_ES',
+    hreflangs: [
+      { hreflang: 'en', href: 'https://timetablecreator.online/study-timetable-creator/' },
+      { hreflang: 'es', href: 'https://timetablecreator.online/study-timetable-creator/es' },
+      { hreflang: 'x-default', href: 'https://timetablecreator.online/study-timetable-creator/' }
+    ]
+  }
+};
+
 for (const page of pagesToVersion) {
   if (!fs.existsSync(page.sourceFile)) continue;
   const sourceHtml = fs.readFileSync(page.sourceFile, 'utf8');
@@ -122,6 +151,7 @@ for (const page of pagesToVersion) {
     fs.mkdirSync(targetDir, { recursive: true });
 
     let langHtml = sourceHtml;
+    const indexedCfg = INDEXED_LANG_CONFIG[`${page.canonicalBase}::${lang.code}`] || null;
 
     // Set html lang attribute
     langHtml = langHtml.replace(/<html(\s+[^>]*)?>/i, (match) => {
@@ -134,17 +164,70 @@ for (const page of pagesToVersion) {
     const langCanonicalTag = `<link rel="canonical" href="${pageLangUrl}" />`;
     langHtml = langHtml.replace(/<link rel="canonical"[^>]*>/, langCanonicalTag);
 
-    // Strip any alternate hreflang links since non-default language URLs are noindexed & disallowed
+    // Strip any alternate hreflang links first
     langHtml = langHtml.replace(/\s*<link\s+rel=["']alternate["'][^>]*hreflang=["'][^"']*["'][^>]*>\s*/gi, '\n    ');
 
-    // Ensure non-default language pages are explicitly marked noindex, follow
-    const noindexMetaTag = '<meta name="robots" content="noindex, follow" />';
-    if (/<meta\s+name=["']robots["'][^>]*>/i.test(langHtml)) {
-      langHtml = langHtml.replace(/<meta\s+name=["']robots["'][^>]*>/i, noindexMetaTag);
-    } else if (/<link\s+rel=["']canonical["'][^>]*>/i.test(langHtml)) {
-      langHtml = langHtml.replace(/<link\s+rel=["']canonical["'][^>]*>/i, (m) => `${m}\n    ${noindexMetaTag}`);
-    } else if (langHtml.includes('</head>')) {
-      langHtml = langHtml.replace('</head>', `    ${noindexMetaTag}\n  </head>`);
+    if (indexedCfg) {
+      // Indexed language page: inject index, follow + reciprocal hreflang tags + localized metadata
+      const hreflangTags = indexedCfg.hreflangs
+        .map(h => `<link rel="alternate" hreflang="${h.hreflang}" href="${h.href}" />`)
+        .join('\n    ');
+      const indexRobotsTag = '<meta name="robots" content="index, follow" />';
+      if (/<meta\s+name=["']robots["'][^>]*>/i.test(langHtml)) {
+        langHtml = langHtml.replace(/<meta\s+name=["']robots["'][^>]*>/i, indexRobotsTag);
+        langHtml = langHtml.replace(/<link\s+rel=["']canonical["'][^>]*>/i, (m) => `${m}\n    ${hreflangTags}`);
+      } else if (/<link\s+rel=["']canonical["'][^>]*>/i.test(langHtml)) {
+        langHtml = langHtml.replace(/<link\s+rel=["']canonical["'][^>]*>/i, (m) => `${m}\n    ${hreflangTags}\n    ${indexRobotsTag}`);
+      } else if (langHtml.includes('</head>')) {
+        langHtml = langHtml.replace('</head>', `    ${hreflangTags}\n    ${indexRobotsTag}\n  </head>`);
+      }
+
+      if (indexedCfg.title) {
+        langHtml = langHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${indexedCfg.title}</title>`);
+      }
+      if (indexedCfg.description) {
+        langHtml = langHtml.replace(/<meta\s+name=["']description["'][^>]*>/i, `<meta name="description" content="${indexedCfg.description}" />`);
+      }
+      if (indexedCfg.keywords) {
+        langHtml = langHtml.replace(/<meta\s+name=["']keywords["'][^>]*>/i, `<meta name="keywords" content="${indexedCfg.keywords}" />`);
+      }
+      if (indexedCfg.ogTitle) {
+        langHtml = langHtml.replace(/<meta\s+property=["']og:title["'][^>]*>/i, `<meta property="og:title" content="${indexedCfg.ogTitle}" />`);
+        langHtml = langHtml.replace(/<meta\s+(?:name|property)=["']twitter:title["'][^>]*>/i, (m) =>
+          m.includes('property=')
+            ? `<meta property="twitter:title" content="${indexedCfg.ogTitle}" />`
+            : `<meta name="twitter:title" content="${indexedCfg.ogTitle}" />`
+        );
+      }
+      if (indexedCfg.ogDescription) {
+        langHtml = langHtml.replace(/<meta\s+property=["']og:description["'][^>]*>/i, `<meta property="og:description" content="${indexedCfg.ogDescription}" />`);
+        langHtml = langHtml.replace(/<meta\s+(?:name|property)=["']twitter:description["'][^>]*>/i, (m) =>
+          m.includes('property=')
+            ? `<meta property="twitter:description" content="${indexedCfg.ogDescription}" />`
+            : `<meta name="twitter:description" content="${indexedCfg.ogDescription}" />`
+        );
+      }
+      if (/<meta\s+property=["']og:url["'][^>]*>/i.test(langHtml)) {
+        langHtml = langHtml.replace(/<meta\s+property=["']og:url["'][^>]*>/i, `<meta property="og:url" content="${pageLangUrl}" />`);
+      } else if (/<meta\s+property=["']og:type["'][^>]*>/i.test(langHtml)) {
+        langHtml = langHtml.replace(/<meta\s+property=["']og:type["'][^>]*>/i, (m) => `${m}\n    <meta property="og:url" content="${pageLangUrl}" />`);
+      }
+      if (indexedCfg.ogLocale && !/<meta\s+property=["']og:locale["'][^>]*>/i.test(langHtml)) {
+        langHtml = langHtml.replace(/<meta\s+property=["']og:type["'][^>]*>/i, (m) => `${m}\n    <meta property="og:locale" content="${indexedCfg.ogLocale}" />`);
+      }
+      if (page.canonicalBase === 'https://timetablecreator.online/study-timetable-creator/') {
+        langHtml = langHtml.replace(/"url":\s*"https:\/\/timetablecreator\.online\/study-timetable-creator\/"/g, `"url": "${pageLangUrl}"`);
+      }
+    } else {
+      // Ensure non-default language pages are explicitly marked noindex, follow
+      const noindexMetaTag = '<meta name="robots" content="noindex, follow" />';
+      if (/<meta\s+name=["']robots["'][^>]*>/i.test(langHtml)) {
+        langHtml = langHtml.replace(/<meta\s+name=["']robots["'][^>]*>/i, noindexMetaTag);
+      } else if (/<link\s+rel=["']canonical["'][^>]*>/i.test(langHtml)) {
+        langHtml = langHtml.replace(/<link\s+rel=["']canonical["'][^>]*>/i, (m) => `${m}\n    ${noindexMetaTag}`);
+      } else if (langHtml.includes('</head>')) {
+        langHtml = langHtml.replace('</head>', `    ${noindexMetaTag}\n  </head>`);
+      }
     }
 
     // Inject clean auto-translate script in head (NO #googtrans hash!)

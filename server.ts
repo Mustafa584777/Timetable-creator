@@ -70,9 +70,10 @@ async function startServer() {
       return res.redirect(301, fullDest);
     }
 
-    // Ensure ALL non-default multilingual URLs across the entire site return X-Robots-Tag: noindex, follow
+    // Ensure ALL non-default multilingual URLs across the entire site return X-Robots-Tag: noindex, follow (except indexed editions)
     const cleanReqPath = (req.path || '').replace(/\/+$/, '');
-    if (/(?:^|\/)(?:en|en-GB|es|ja|fr|de|pt|ko|it|hi|ms|ru|ar|zh)$/.test(cleanReqPath) || /\/(?:en|en-GB|es|ja|fr|de|pt|ko|it|hi|ms|ru|ar|zh)(?:\/|$)/.test(cleanReqPath)) {
+    const indexedLangPaths = ['/ja', '/study-timetable-creator/es'];
+    if (!indexedLangPaths.includes(cleanReqPath) && (/(?:^|\/)(?:en|en-GB|es|ja|fr|de|pt|ko|it|hi|ms|ru|ar|zh)$/.test(cleanReqPath) || /\/(?:en|en-GB|es|ja|fr|de|pt|ko|it|hi|ms|ru|ar|zh)(?:\/|$)/.test(cleanReqPath))) {
       res.setHeader("X-Robots-Tag", "noindex, follow");
     }
 
