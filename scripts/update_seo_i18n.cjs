@@ -238,6 +238,18 @@ const PAGE_META = {
     description: 'Free printable and editable primary school daily class timetable templates for teachers, including lower and upper primary schedules, 15-35 min blocks, brain breaks, and sub-ready grids.',
     activePage: '',
     isNoindex: false
+  },
+  'public/blog/how-to-make-a-gcse-revision-timetable/index.html': {
+    title: 'How to Make a GCSE Revision Timetable (Free Printable Planner)',
+    description: 'Learn how to make a realistic GCSE revision timetable with free printable planners, RAG topic audits, prospective vs. retrospective systems, and the Day 1, 4, and 14 spaced repetition rule.',
+    activePage: '',
+    isNoindex: false
+  },
+  'public/blog/30-day-exam-revision-timetable/index.html': {
+    title: '30-Day Exam Revision Timetable: Spaced Repetition Weekly Schedule',
+    description: 'Follow a proven 30-day exam revision timetable using 1-3-7-14-21 spaced repetition loops, active recall blocks, review pile-up prevention, and a final week mock taper.',
+    activePage: '',
+    isNoindex: false
   }
 };
 
@@ -531,6 +543,20 @@ const ARTICLE_INFO = {
     readTime: '11 Min Read',
     updatedDate: 'December 2, 2026',
     isoDate: '2026-12-02T10:00:00+00:00'
+  },
+  'how-to-make-a-gcse-revision-timetable': {
+    title: 'How to Make a GCSE Revision Timetable (Free Printable Planner)',
+    category: 'Revision & Exam Guide',
+    readTime: '11 Min Read',
+    updatedDate: 'December 7, 2026',
+    isoDate: '2026-12-07T18:00:00+00:00'
+  },
+  '30-day-exam-revision-timetable': {
+    title: '30-Day Exam Revision Timetable: Spaced Repetition Weekly Schedule',
+    category: 'Revision & Exam Guide',
+    readTime: '11 Min Read',
+    updatedDate: 'December 7, 2026',
+    isoDate: '2026-12-07T20:00:00+00:00'
   }
 };
 
